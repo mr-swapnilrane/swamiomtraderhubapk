@@ -67,19 +67,68 @@ class MainActivity : ComponentActivity() {
             databaseEnabled = true
         }
 
-        webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
-                val uri = request.url
-                return when (uri.scheme) {
-                    "mailto", "tel" -> {
-                        runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
-                        true
-                    }
-                    "http", "https" -> false
-                    else -> true
+webView.webViewClient = object : WebViewClient() {
+
+    override fun shouldOverrideUrlLoading(
+        view: WebView?,
+        request: WebResourceRequest
+    ): Boolean {
+        val uri = request.url
+
+        return when (uri.scheme) {
+            "mailto", "tel" -> {
+                runCatching {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
                 }
+                true
             }
+            "http", "https" -> false
+            else -> true
         }
+    }
+
+    override fun onReceivedError(
+        view: WebView?,
+        request: WebResourceRequest?,
+        error: android.webkit.WebResourceError?
+    ) {
+        super.onReceivedError(view, request, error)
+
+        if (request?.isForMainFrame == true) {
+            android.util.Log.e(
+                "SwamiOmWebView",
+                "Loading failed: ${error?.description}, Code: ${error?.errorCode}"
+            )
+        }
+    }
+
+    override fun onReceivedHttpError(
+        view: WebView?,
+        request: WebResourceRequest?,
+        errorResponse: android.webkit.WebResourceResponse?
+    ) {
+        super.onReceivedHttpError(view, request, errorResponse)
+
+        if (request?.isForMainFrame == true) {
+            android.util.Log.e(
+                "SwamiOmWebView",
+                "HTTP Error: ${errorResponse?.statusCode}"
+            )
+        }
+    }
+
+    override fun onReceivedSslError(
+        view: WebView?,
+        handler: android.webkit.SslErrorHandler?,
+        error: android.net.http.SslError?
+    ) {
+        android.util.Log.e(
+            "SwamiOmWebView",
+            "SSL Error: ${error?.primaryError}"
+        )
+        handler?.cancel()
+    }
+}
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
