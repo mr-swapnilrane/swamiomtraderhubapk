@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Swami Om Trading Hub Analysis</title><link rel="stylesheet" href="assets/css/styles.css"><script src="assets/js/config.js"></script></head><body class="admin-page"><header class="site-header"><a class="brand" href="index.html"><img src="assets/logo.jpg" alt=""><span><b>SWAMI OM</b><strong>TRADING HUB</strong><em>ANALYSIS</em><small>ADMIN PANEL</small></span></a><a class="admin-link" href="index.html">← View Website</a></header><main class="container page"><div class="admin-title"><div><span class="eyebrow">PRIVATE PUBLISHING</span><h1>Admin Panel</h1></div><button id="logoutBtn" class="btn btn-outline hidden">Log out</button></div>
+<section id="loginBox" class="form-card narrow"><h2>Admin Login</h2><p>Enter the admin key configured in your Apps Script project.</p><label>Admin key<input id="adminKey" type="password" autocomplete="current-password" placeholder="Enter admin key"></label><button id="loginBtn" class="btn btn-purple full">Login securely</button><p class="form-hint">The key is verified by the backend. Never publish it in website source files.</p></section>
+<section id="adminApp" class="hidden"><div class="admin-toolbar"><h2>Manage Trades</h2><button id="newTradeBtn" class="btn btn-gold">＋ Add New Trade</button></div><div id="adminMessage" class="notice hidden"></div><div id="adminList" class="admin-list"></div>
+<div class="admin-toolbar" style="margin-top:34px"><h2>Manage Learning PDFs</h2></div>
+<form id="learningForm" class="form-card">
+  <h2>Upload Learning Content</h2>
+  <div class="form-grid">
+    <label>PDF title<input id="learningTitle" type="text" maxlength="120" required placeholder="e.g. Price Action Basics"></label>
+    <label>Category<select id="learningCategory"><option>Technical Analysis</option><option>Price Action</option><option>Risk Management</option><option>Options Trading</option><option>Trading Psychology</option><option>Platform Tutorials</option><option>Other</option></select></label>
+    <label class="wide">Short description<textarea id="learningDescription" rows="3" maxlength="500" placeholder="What will readers learn from this PDF?"></textarea></label>
+    <label class="wide">Choose PDF<input id="learningPdf" type="file" accept="application/pdf,.pdf" required></label>
+  </div>
+  <p class="form-hint">PDF only. Maximum file size: 8 MB. Uploaded files are stored in your Google Drive and published in the public Learning section.</p>
+  <div class="form-actions"><button class="btn btn-purple" id="uploadLearningBtn" type="submit">Upload & Publish PDF</button></div>
+</form>
+<div id="learningAdminList" class="admin-list"></div>
+<form id="tradeForm" class="form-card hidden"><input type="hidden" id="tradeId"><div class="form-heading"><h2 id="formTitle">New Trade</h2><button type="button" id="cancelEdit" class="icon-btn">✕</button></div><div class="form-grid">
+<label>Instrument<select id="instrument" required>
+                                <option>XAU USD</option>
+                                <option>BTC USD</option>
+                                <option>EUR USD</option>
+                                <option>GBP USD</option>
+                                <option>XAG USD</option>
+                                <option>USD JPY</option>
+                                <option>CRUDE OIL</option>
+                                <option>CRUDE OIL MINI</option>
+                                <option>US CRUDE OIL</option>
+                                <option>EUR GBP</option>
+                                <option>NIFTY</option>
+                                <option>BANKNIFTY</option>
+                                <option>SENSEX</option>
+                                <option>MID CAP NIFTY</option>
+                                <option>FIN NIFTY</option>
+                                <option>BANKEX</option>
+                            </select></label>
+<label>Direction<select id="direction"><option>BUY</option><option>SELL</option></select></label>
+<label>Trade date<input id="tradeDate" type="date" required></label><label>Entry time<input id="entryTime" type="time"></label>
+<label>Entry price<input id="entry" type="text" required placeholder="e.g. 24560"></label><label>Stop loss<input id="stopLoss" type="text" placeholder="e.g. 24480"></label>
+<label>Target 1<input id="target1" type="text"></label><label>Target 2<input id="target2" type="text"></label>
+<label>Status<select id="status"><option>Running</option><option>Target Hit</option><option>Stop Loss Hit</option><option>Breakeven</option><option>Closed</option></select></label><label>Result / points<input id="result" type="text" placeholder="e.g. +260 points"></label>
+<label class="wide">Trade title / short setup note<input id="summary" type="text" placeholder="e.g. Bullish breakout from range"></label>
+<label class="wide">Before trade screenshots<input id="beforeFiles" type="file" accept="image/*" multiple></label>
+<label class="wide">Current update screenshots<input id="currentFiles" type="file" accept="image/*" multiple></label>
+<label class="wide">After trade screenshots<input id="afterFiles" type="file" accept="image/*" multiple></label>
+</div><p class="form-hint">Select multiple images in each group. Each image is uploaded to your Google Drive and displayed in the trade timeline.</p><div class="form-actions"><button type="button" id="saveDraft" class="btn btn-outline">Save Draft</button><button type="submit" id="publishBtn" class="btn btn-purple">Publish Trade</button></div></form></section></main><footer><div class="footer-brand">SWAMI OM TRADING HUB ANALYSIS</div><div><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Trading Disclaimer</a></div><small>© <span id="year"></span> Swami Om Trading Hub Analysis. All rights reserved.</small></footer><script src="assets/js/admin.js"></script><script>document.getElementById("year").textContent=new Date().getFullYear();</script></body></html>

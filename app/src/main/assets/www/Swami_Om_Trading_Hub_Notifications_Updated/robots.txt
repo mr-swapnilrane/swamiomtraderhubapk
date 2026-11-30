@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ancient-paper-d764.mr-swapnilrane.workers.dev/sitemap.xml

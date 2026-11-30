@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Swami Om Trading Hub Analysis</title>
+  <meta name="description" content="Daily trading setups, chart proof, trade updates and results for NIFTY, BANKNIFTY, SENSEX and XAUUSD.">
+  <meta name="theme-color" content="#080d18">
+  <link rel="icon" href="assets/logo.jpg"><link rel="stylesheet" href="assets/css/styles.css">
+  <!-- AdSense: paste the exact script from your AdSense account after replacing the publisher ID in config.js. -->
+  <script src="assets/js/config.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="Swami Om logo"><span><b>SWAMI OM</b><strong>TRADING HUB</strong><em>ANALYSIS</em><small>LEARN · TRADE · GROW</small></span></a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+  <nav id="mainNav"><a class="active" href="index.html">Home</a><a href="#trades">Today's Trades</a><a href="history.html">Trade History</a><a href="learning.html">Learning</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <div class="notification-area"><button id="notificationBell" class="notification-bell" aria-label="Notifications">🔔 <span id="notificationCount" class="notification-count hidden">0</span></button><div id="notificationPanel" class="notification-panel hidden"><div class="notification-panel-head"><b>Notifications</b><button id="closeNotifications" aria-label="Close">×</button></div><div id="notificationList"><p class="notification-empty">Loading notifications…</p></div><button id="enablePush" class="btn btn-purple notification-enable">Enable browser notifications</button></div></div><a class="admin-link" href="admin.html">🔒 Admin Login</a>
+</header>
+<main class="container">
+  <section class="hero">
+    <div><span class="eyebrow">REAL TRADES · CHART PROOF · TRANSPARENT RESULTS</span><h1>Trade with a plan.<br><span>Learn from every setup.</span></h1><p>Explore published trade setups with Before, Current and After chart screenshots—organized in one place.</p><a class="btn btn-gold" href="#trades">Explore Today's Trades</a></div>
+    <div class="hero-art"><img src="assets/logo.jpg" alt="Swami Om Trader Hub logo"></div>
+  </section>
+  <section class="ad-slot" data-ad-slot="top"><span>Advertisement</span><small>Ad space — ads appear after AdSense approval and setup.</small></section>
+  <section class="stats-grid" id="stats">
+    <article class="stat"><small>Published Trades</small><b id="statTrades">—</b></article><article class="stat"><small>Target Hit</small><b id="statWins">—</b></article><article class="stat"><small>Stop Loss Hit</small><b id="statLoss">—</b></article><article class="stat"><small>Running</small><b id="statRunning">—</b></article><article class="stat"><small>Pending</small><b id="statPending">—</b></article><article class="stat"><small>Winning Ratio</small><b id="statWinRatio">—</b></article>
+  </section>
+  <section class="section-head" id="trades"><div><span class="eyebrow">LATEST MARKET UPDATES</span><h2>Today's Trades</h2></div><div class="filters"><select id="instrumentFilter">
+                        <option value="ALL">All Instruments</option>
+                        <option>XAU USD</option>
+                        <option>BTC USD</option>
+                        <option>EUR USD</option>
+                        <option>GBP USD</option>
+                        <option>XAG USD</option>
+                        <option>USD JPY</option>
+                        <option>CRUDE OIL</option>
+                        <option>CRUDE OIL MINI</option>
+                        <option>US CRUDE OIL</option>
+                        <option>EUR GBP</option>
+                        <option>NIFTY</option>
+                        <option>BANKNIFTY</option>
+                        <option>SENSEX</option>
+                        <option>MID CAP NIFTY</option>
+                        <option>FIN NIFTY</option>
+                        <option>BANKEX</option>
+                    </select><input id="dateFilter" type="date" aria-label="Filter by date"></div></section>
+  <div id="tradeGrid" class="trade-grid"><div class="loading">Loading published trades…</div></div>
+  <section class="ad-slot" data-ad-slot="middle"><span>Advertisement</span><small>Ad space — do not click your own ads.</small></section>
+  <section class="info-grid"><article><h3>How to read a trade</h3><p>Each published setup includes the instrument, direction, entry, stop loss, targets and a chronological screenshot record. Results shown are publisher-provided and are not independently verified.</p></article><article><h3>Risk reminder</h3><p>Trading involves substantial risk. Past examples do not guarantee future results. This website is for educational and informational purposes, not investment advice.</p></article></section>
+</main>
+<footer><div class="footer-brand">SWAMI OM TRADING HUB ANALYSIS</div><div><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Trading Disclaimer</a></div><small>© <span id="year"></span> Swami Om Trading Hub Analysis. All rights reserved.</small></footer>
+<div id="viewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="Trade screenshots">
+  <div class="viewer-panel"><div class="viewer-head"><div><small id="viewerMeta">TRADE SCREENSHOTS</small><h2 id="viewerTitle">Trade details</h2></div><button id="closeViewer" class="icon-btn" aria-label="Close">✕</button></div>
+    <div class="viewer-tabs"><button data-group="before" class="selected">Before Trade</button><button data-group="current">Current Updates</button><button data-group="after">After Trade</button></div>
+    <div class="viewer-image-wrap"><button id="prevShot" class="slide-arrow" aria-label="Previous screenshot">‹</button><img id="viewerImage" alt="Trade chart screenshot"><button id="nextShot" class="slide-arrow" aria-label="Next screenshot">›</button></div>
+    <div class="viewer-caption"><b id="shotCaption"></b><span id="shotNote"></span><span id="shotCount"></span></div><div id="thumbs" class="thumbs"></div>
+    <div class="viewer-actions"><button id="fullscreenShot" class="btn btn-outline">⛶ Full screen</button><a id="downloadShot" class="btn btn-outline" download>↓ Download image</a></div>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script><script src="assets/js/notifications.js"></script></body></html>
