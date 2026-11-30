@@ -155,7 +155,7 @@ webView.webViewClient = object : WebViewClient() {
 
         if (savedInstanceState == null) {
             // Load the live site so the app uses the same production API/data as Chrome.
-            webView.loadUrl("https://example.com/")
+            webView.loadUrl("https://swamiomtradinghub.com/")
         } else {
             webView.restoreState(savedInstanceState)
         }
